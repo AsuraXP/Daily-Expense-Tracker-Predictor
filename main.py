@@ -51,10 +51,28 @@ def mostExpensive():
 
 mostExpensive()
 
+#Grouping the items based on category
+def groupByCategory():
+    category_tols = {}
+
+    for entry in expenses:
+        cat = entry['category']
+        cost = entry['cost']
+
+        if cat in category_tols:
+            category_tols[cat] += cost
+
+        else:
+            category_tols[cat] = cost
+
+    print("\n--- Spendign by Category ---")
+    for category, total_cost in category_tols.items():
+        print(f"{category}: {total_cost}")
+groupByCategory()
+
 with open("expense.csv", "w", newline="") as file:
     writer = csv.DictWriter(file, fieldnames=["item", "cost", "category"])
     writer.writeheader()
     writer.writerows(expenses)
-    writer.writerow({"item": "Total money spended", "cost": total, "category": ""})
 
 print("expense.csv saved successfully")
