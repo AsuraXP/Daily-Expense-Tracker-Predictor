@@ -26,6 +26,16 @@ expenses = [
     {"date": "2026-11-17", "item": "Mobile top-up", "cost": 100, "category": "Bills"},
     {"date": "2026-11-18", "item": "Chowmein", "cost": 220, "category": "Food"},
     {"date": "2026-11-18", "item": "Coffee", "cost": 150, "category": "Food"},
+    {"date": "2026-11-19", "item": "Samosa", "cost": 40, "category": "Food"},
+    {"date": "2026-11-19", "item": "Bus ticket", "cost": 60, "category": "Transport"},
+    {"date": "2026-11-19", "item": "RoughCopy", "cost": 1200, "category": "Stationary"},
+    {"date": "2026-11-19", "item": "Travel", "cost": 60, "category": "Transport"},
+    {"date": "2026-11-20", "item": "Socks", "cost": 100, "category": "Clothing"},
+    {"date": "2026-11-20", "item": "Tissues", "cost": 20, "category": "Miscellaneous"},
+    {"date": "2026-11-20", "item": "A4 size paper", "cost": 30, "category": "Stationary"},
+    {"date": "2026-11-21", "item": "Chatpate", "cost": 100, "category": "Food"},
+    {"date": "2026-11-21", "item": "Panipuri", "cost": 70, "category": "Food"},
+    {"date": "2026-11-21", "item": "TopUp", "cost": 100, "category": "Miscellaneous"},
     # Add your 10+ entries here, for example:
     # {"date": "2026-11-18", "item": "Bus ticket", "cost": 70, "category": "Transport"},
 ]
@@ -34,20 +44,35 @@ expenses = [
 # TODO Task 2: return the sum of all costs.
 # Pattern: accumulate. Start a total at 0, add each cost in a loop, return it.
 def total_spending(expenses):
-    pass  # replace this line with your code
+    total = 0
+    for e in expenses:
+        total += e["cost"]
+    return total
 
 
 # TODO Task 3: return the whole dictionary of the most expensive item.
 # Pattern: compare. Start with expenses[0], keep any item with a higher cost.
 def most_expensive(expenses):
-    pass  # replace this line with your code
-
+    best = expenses[0]
+    for e in expenses:
+        if e["cost"] > best["cost"]:
+            temp = e["cost"]
+    return best
 
 # TODO Task 4: return a dictionary of totals per category,
 # for example {"Food": 620, "Transport": 180}.
 # Pattern: bucket. Use totals = {} and add to the right bucket.
 def group_by_category(expenses):
-    pass  # replace this line with your code
+    tgroup = {}
+    for e in expenses:
+        cat = e["category"]
+        if cat in tgroup:
+            tgroup[cat] += e["cost"]
+        else:
+            tgroup[cat] = e["cost"]
+    return tgroup
+
+    
 
 
 # TODO Task 5a: save the list to data/my_expenses.csv.
