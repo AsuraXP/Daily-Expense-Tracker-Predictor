@@ -78,15 +78,23 @@ def group_by_category(expenses):
 # TODO Task 5a: save the list to data/my_expenses.csv.
 # Use csv.DictWriter with fieldnames ["date", "item", "cost", "category"].
 # Open the file with open(path, "w", newline="") as f:
-def save_to_csv(expenses, path):
-    pass  # replace this line with your code
+def save_to_csv(my_expenses, path):
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f,fieldnames=["date","item","cost","category"])
+        writer.writeheader()
+        writer.writerows(expenses)
+
 
 
 # TODO Task 5b: load the CSV and return the list.
 # Use csv.DictReader. Every cost arrives as text, so convert it:
 #     row["cost"] = int(row["cost"])
 def load_from_csv(path):
-    pass  # replace this line with your code
+    with open(path,newline="") as f:
+        expenses = list(csv.DictReader(f))
+    for e in expenses:
+        e["cost"] = int(e["cost"])
+    return expenses
 
 
 # ---------------------------------------------------------------------------
