@@ -17,24 +17,24 @@ DATA = Path(__file__).resolve().parents[2] / "data" / "expenses.csv"
 
 # TODO 1: load the CSV into a DataFrame.
 #   pd.read_csv(<path>)
-df = None
+df = pd.read_csv("data/my_expenses.csv")
 
 # TODO 2: keep only the rows where cost is above 500.
 #   df[df["cost"] > 500]
-big = None
+big = df[df["cost"] > 500]
 # TODO 3: total spending per category, one line.
 #   df.groupby("category")["cost"].sum()
-category_totals = None
+category_totals = df.groupby("category")["cost"].sum()
 
 # TODO 4: the cost column as a NumPy array.
 #   df["cost"].to_numpy()
-costs = None
+costs = df["cost"].to_numpy()
 
 # TODO 5: three statistics, one command each.
 #   costs.mean()   /   np.median(costs)   /   costs.std()
-mean_cost = None
-median_cost = None
-std_cost = None
+mean_cost = costs.mean()
+median_cost = np.median(costs)
+std_cost = costs.std()
 
 
 def report(label, value):
