@@ -13,11 +13,11 @@ import numpy as np
 import pandas as pd
 
 # Course data file, found relative to this file.
-DATA = Path(__file__).resolve().parents[2] / "data" / "expenses.csv"
+DATA = Path(__file__).resolve().parents[2] / "data" / "my_expenses.csv"
 
 # TODO 1: load the CSV into a DataFrame.
 #   pd.read_csv(<path>)
-df = pd.read_csv("data/my_expenses.csv")
+df = pd.read_csv(DATA)
 
 # TODO 2: keep only the rows where cost is above 500.
 #   df[df["cost"] > 500]
